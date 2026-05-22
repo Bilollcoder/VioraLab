@@ -1,0 +1,8 @@
+# robots.txt - Bilol Khakimov / Atelier of one (VioraLab)
+# https://bilol.dev/v3/
+
+User-agent: *
+Allow: /
+Disallow: /sw.js
+
+Sitemap: https://bilol.dev/v3/sitemap.xml

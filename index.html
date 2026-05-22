@@ -113,7 +113,7 @@
     --bg:#06060a;
     --bg2:#0d0d14;
     --ink:#f4f1ea;
-    --muted:#7a7a85;
+    --muted:#9a9aa6;
     --line:rgba(244,241,234,.08);
     --accent:#ff5b1f;
     --accent2:#c9ff00;
@@ -172,10 +172,10 @@
   .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:#fff;transition:width .3s}
   .nav-links a:hover::after{width:100%}
   .nav-lang{display:flex;gap:6px;font-family:'JetBrains Mono';font-size:12px}
-  .nav-lang button{padding:4px 10px;border:1px solid rgba(255,255,255,.25);border-radius:999px}
+  .nav-lang button{padding:8px 14px;border:1px solid rgba(255,255,255,.25);border-radius:999px;min-height:36px;min-width:42px}
   .nav-lang button.active{background:#fff;color:#000;border-color:#fff}
   @media(max-width:900px){.nav-links{display:none}.nav{padding:18px 20px}}
-  @media(max-width:480px){.nav-lang button{padding:3px 8px;font-size:11px}.nav-logo{font-size:22px}}
+  @media(max-width:480px){.nav-lang button{padding:6px 10px;font-size:11px;min-height:32px;min-width:36px}.nav-logo{font-size:22px}}
 
   /* Hamburger */
   .hamburger{display:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.25);border-radius:50%;align-items:center;justify-content:center;flex-direction:column;gap:5px;background:transparent;color:#fff;cursor:pointer;margin-left:12px}
@@ -188,9 +188,9 @@
   /* Mobile menu overlay */
   .mobile-menu{position:fixed;inset:0;background:#06060a;z-index:79;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:80px 30px 40px;transform:translateY(-100%);transition:transform .55s cubic-bezier(.7,0,.3,1);opacity:0;pointer-events:none}
   .mobile-menu.open{transform:translateY(0);opacity:1;pointer-events:auto}
-  .mobile-menu a{font-family:'Space Grotesk';font-size:clamp(36px,9vw,64px);font-weight:400;letter-spacing:-.02em;line-height:1;color:#fff;position:relative;overflow:hidden}
+  .mobile-menu a{font-family:'Space Grotesk';font-size:clamp(36px,9vw,64px);font-weight:400;letter-spacing:-.02em;line-height:1;color:#fff;position:relative;padding-left:48px}
   .mobile-menu a .ital{font-family:'Instrument Serif',serif;font-style:italic}
-  .mobile-menu a::before{content:counter(mm,decimal-leading-zero);counter-increment:mm;font-family:'JetBrains Mono';font-size:11px;color:var(--muted);position:absolute;top:0;left:-32px;letter-spacing:.1em}
+  .mobile-menu a::before{content:counter(mm,decimal-leading-zero);counter-increment:mm;font-family:'JetBrains Mono';font-size:12px;color:var(--accent);position:absolute;top:14px;left:0;letter-spacing:.1em}
   .mobile-menu{counter-reset:mm}
   .mobile-menu .mm-foot{position:absolute;bottom:30px;left:0;right:0;text-align:center;font-family:'JetBrains Mono';font-size:11px;color:var(--muted);letter-spacing:.2em}
   .mobile-menu .mm-foot a{font-size:13px;color:var(--accent);font-family:'JetBrains Mono';display:inline;margin:0 8px}
@@ -211,7 +211,9 @@
   .hero-title .l:nth-of-type(3) span{animation-delay:1.26s}
   .hero-title .l:nth-of-type(4) span{animation-delay:1.34s}
   .hero-title .l:nth-of-type(5) span{animation-delay:1.42s}
+  .hero-title em.dot{display:inline-block;opacity:0;transform:translateY(20px);animation:dotReveal .6s cubic-bezier(.3,.7,.3,1) 1.5s forwards}
   @keyframes heroReveal{from{transform:translateY(110%)}to{transform:translateY(0)}}
+  @keyframes dotReveal{to{opacity:1;transform:translateY(0)}}
   .reveal-mask{overflow:hidden;display:inline-block}
   .reveal-mask>span{display:inline-block;transform:translateY(110%);animation:heroReveal 1.1s cubic-bezier(.3,.7,.3,1) forwards;animation-delay:1.5s}
   /* When JS is active, GSAP will override these via JS animation; keep CSS as fallback */
@@ -264,22 +266,39 @@
   .srv-desc{font-size:14px;color:var(--muted);line-height:1.5;transition:color .3s}
   .srv-row:hover .srv-desc{color:rgba(0,0,0,.78)}
   .srv-arrow{font-size:32px;color:var(--ink);transition:transform .4s,color .3s;justify-self:end}
-  @media(max-width:900px){.srv-row{grid-template-columns:50px 1fr;gap:20px}.srv-desc,.srv-arrow{display:none}}
+  @media(max-width:900px){
+    .srv-row{grid-template-columns:50px 1fr;grid-template-rows:auto auto;gap:8px 16px;padding:24px 0}
+    .srv-row .srv-num{grid-column:1;grid-row:1}
+    .srv-row .srv-name{grid-column:2;grid-row:1}
+    .srv-row .srv-desc{grid-column:2;grid-row:2;display:block;font-size:13px;margin-top:6px}
+    .srv-arrow{display:none}
+    .srv-row:hover{padding-left:0}
+  }
 
   /* SKILLS 3D PIN */
   .skills-pin{height:100vh;position:relative;overflow:hidden;background:var(--bg)}
   #skillsCanvas{position:absolute;inset:0}
   .skills-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 40px;z-index:2;pointer-events:none;text-align:center}
   .skills-overlay .lbl{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.3em;color:var(--muted);text-transform:uppercase;margin-bottom:14px}
-  .skills-overlay h2{font-size:clamp(48px,7vw,110px);font-weight:400;line-height:.95;letter-spacing:-.03em;max-width:1100px}
-  .skills-overlay h2 .ital{font-family:'Instrument Serif',serif;font-style:italic}
-  .skills-overlay h2 em{color:var(--accent);font-style:normal}
-  .skills-hint{position:absolute;bottom:30px;left:0;right:0;text-align:center;font-family:'JetBrains Mono';font-size:11px;color:var(--muted);letter-spacing:.2em;z-index:2}
+  .skills-stages{position:relative;width:100%;max-width:1100px;min-height:clamp(120px,16vw,220px);display:flex;align-items:center;justify-content:center}
+  .skills-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-size:clamp(48px,7vw,110px);font-weight:400;line-height:.95;letter-spacing:-.03em;opacity:0;transform:translateY(24px);transition:opacity .55s cubic-bezier(.3,.7,.3,1),transform .55s cubic-bezier(.3,.7,.3,1)}
+  .skills-stage.active{opacity:1;transform:translateY(0)}
+  .skills-stage .ital{font-family:'Instrument Serif',serif;font-style:italic}
+  .skills-stage em{color:var(--accent);font-style:normal}
+  .skills-progress{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:2}
+  .skills-progress i{display:block;width:28px;height:2px;background:rgba(244,241,234,.18);border-radius:2px;transition:background .35s,width .35s}
+  .skills-progress i.active{background:var(--accent);width:42px}
+  .skills-hint{position:absolute;bottom:30px;left:0;right:0;text-align:center;font-family:'JetBrains Mono';font-size:11px;color:var(--muted);letter-spacing:.2em;z-index:2;transition:color .3s}
+  @media(max-width:700px){
+    .skills-progress{bottom:60px}
+    .skills-progress i{width:20px}
+    .skills-progress i.active{width:30px}
+  }
 
   /* SKILLS — categorized layout */
   .skills-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:30px;margin-bottom:50px}
   .skills-filter{display:flex;flex-wrap:wrap;gap:8px;max-width:560px;justify-content:flex-end}
-  .skill-chip{padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);background:transparent;cursor:pointer;transition:all .25s}
+  .skill-chip{padding:11px 18px;border:1px solid var(--line);border-radius:999px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);background:transparent;cursor:pointer;transition:all .25s;min-height:44px}
   .skill-chip:hover{color:var(--ink);border-color:var(--ink)}
   .skill-chip.active{background:var(--ink);color:#06060a;border-color:var(--ink)}
   .skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
@@ -372,7 +391,7 @@
   .faq-item{border-bottom:1px solid var(--line);padding:30px 0;cursor:pointer}
   .faq-q{display:flex;justify-content:space-between;align-items:center;font-size:clamp(20px,2.4vw,32px);font-weight:400;letter-spacing:-.015em;gap:20px}
   .faq-q .ital{font-family:'Instrument Serif',serif;font-style:italic}
-  .faq-plus{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .3s;flex-shrink:0}
+  .faq-plus{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;transition:all .3s;flex-shrink:0}
   .faq-item.open .faq-plus{background:var(--accent);color:#000;border-color:var(--accent);transform:rotate(45deg)}
   .faq-a{max-height:0;overflow:hidden;transition:max-height .5s,padding .5s;color:var(--muted);font-size:16px;line-height:1.6;max-width:760px}
   .faq-item.open .faq-a{max-height:300px;padding-top:18px}
@@ -469,7 +488,7 @@
     .skill-years{font-size:9px}
     .skills-head{flex-direction:column;align-items:flex-start;gap:24px;margin-bottom:36px}
     .skills-filter{justify-content:flex-start}
-    .skill-chip{padding:6px 12px;font-size:10px}
+    .skill-chip{padding:9px 14px;font-size:10px;min-height:38px}
     .work-card{flex:0 0 88vw;padding:24px;height:65vh}
     .work-title{font-size:clamp(28px,7vw,42px)}
     .work-num,.work-tag{top:20px}
@@ -483,7 +502,7 @@
     .testi{flex:0 0 320px;padding:24px}
     .testi-quote{font-size:18px}
     .faq-q{font-size:16px;gap:12px}
-    .faq-plus{width:30px;height:30px;font-size:16px}
+    .faq-plus{width:40px;height:40px;font-size:18px}
     .magnet{padding:18px 28px;font-size:12px}
     .proc-info h4{font-size:24px}
     .proc-sticky{position:static;font-size:clamp(48px,12vw,80px);margin-top:20px}
@@ -497,7 +516,7 @@
   }
 
   @media(min-width:701px){
-    footer{padding-bottom:110px}
+    footer{padding-bottom:70px}
   }
   /* ============ NOSCRIPT FALLBACK ============ */
   .noscript-banner{position:fixed;top:0;left:0;right:0;background:var(--accent);color:#000;padding:14px 20px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.05em;z-index:99999;font-weight:500}
@@ -611,7 +630,7 @@
   <div class="hero-tag"><span class="hero-dot"></span><span data-i18n="hero_tag">Fullstack Engineer · Founder of VioraLab</span></div>
 
   <h1 class="hero-title">
-    <span class="l"><span>B</span></span><span class="l"><span>I</span></span><span class="l"><span>L</span></span><span class="l"><span>O</span></span><span class="l"><span>L</span></span><em>.</em>
+    <span class="l"><span>B</span></span><span class="l"><span>I</span></span><span class="l"><span>L</span></span><span class="l"><span>O</span></span><span class="l"><span>L</span></span><em class="dot">.</em>
     <br>
     <span class="ital reveal-mask"><span data-i18n="hero_builds">builds</span></span>
     <span class="reveal-mask"><span data-i18n="hero_digital">DIGITAL</span></span>
@@ -689,7 +708,20 @@
   <canvas id="skillsCanvas"></canvas>
   <div class="skills-overlay">
     <div class="lbl" data-i18n="meta_3d">003 — Stack in motion</div>
-    <h2><span data-i18n="sk3d_t1">A universe of</span> <span class="ital" data-i18n="sk3d_t2">tools</span><em>.</em></h2>
+    <div class="skills-stages" id="skillsStages">
+      <div class="skills-stage active" data-stage="0">
+        <span><span data-i18n="sk3d_s1a">A universe of</span> <span class="ital" data-i18n="sk3d_s1b">tools</span><em>.</em></span>
+      </div>
+      <div class="skills-stage" data-stage="1">
+        <span><em>30+</em> <span class="ital" data-i18n="sk3d_s2">technologies in motion</span><em>.</em></span>
+      </div>
+      <div class="skills-stage" data-stage="2">
+        <span><span data-i18n="sk3d_s3a">One</span> <span class="ital" data-i18n="sk3d_s3b">stack</span><em>.</em> <span data-i18n="sk3d_s3c">All yours</span><em>.</em></span>
+      </div>
+    </div>
+  </div>
+  <div class="skills-progress" id="skillsProgress" aria-hidden="true">
+    <i class="active"></i><i></i><i></i>
   </div>
   <div class="skills-hint" data-i18n="sk3d_hint">▸ MOVE CURSOR · SCROLL DOWN</div>
 </section>
@@ -941,7 +973,11 @@ const I18N = {
     srv_4n:"Jarayon", srv_4ni:"avtomatlash", srv_4d:"Qo'l ishini kod bilan almashtir. Workflow, integratsiya.",
     srv_5n:"DevOps &amp;", srv_5ni:"bulut", srv_5d:"CI/CD, Docker, AWS, monitoring. Ishonchli infratuzilma.",
     srv_6n:"Brend", srv_6ni:"identiteti", srv_6d:"Logo, dizayn tizim, premium portfolio.",
-    meta_3d:"003 — Stack harakatda", sk3d_t1:"Vositalar", sk3d_t2:"olami", sk3d_hint:"▸ KURSORNI HARAKATLANTIRING · PASTGA SKROLL",
+    meta_3d:"003 — Stack harakatda",
+    sk3d_s1a:"Vositalar", sk3d_s1b:"olami",
+    sk3d_s2:"texnologiya harakatda",
+    sk3d_s3a:"Bitta", sk3d_s3b:"stack", sk3d_s3c:"sizniki",
+    sk3d_hint:"▸ KURSORNI HARAKATLANTIRING · PASTGA SKROLL",
     meta_skills:"004 — Skills", sk_t1:"Men", sk_t2:"ishonadigan vositalar",
     sk_all:"Hammasi", sk_be:"Backend", sk_fe:"Frontend", sk_data:"Ma'lumot", sk_devops:"DevOps", sk_ai:"AI", sk_design:"Dizayn",
     sk_core:"Asosiy", sk_strong:"Kuchli", sk_work:"O'rganmoqdaman",
@@ -998,7 +1034,11 @@ const I18N = {
     srv_4n:"Автоматизация", srv_4ni:"процессов", srv_4d:"Замените ручной труд кодом.",
     srv_5n:"DevOps и", srv_5ni:"облако", srv_5d:"CI/CD, Docker, AWS, мониторинг.",
     srv_6n:"Бренд", srv_6ni:"айдентика", srv_6d:"Логотип, дизайн-система, премиум-портфолио.",
-    meta_3d:"003 — Стек в движении", sk3d_t1:"Вселенная", sk3d_t2:"инструментов", sk3d_hint:"▸ ДВИГАЙТЕ КУРСОР · СКРОЛЛ ВНИЗ",
+    meta_3d:"003 — Стек в движении",
+    sk3d_s1a:"Вселенная", sk3d_s1b:"инструментов",
+    sk3d_s2:"технологий в движении",
+    sk3d_s3a:"Один", sk3d_s3b:"стек", sk3d_s3c:"полностью ваш",
+    sk3d_hint:"▸ ДВИГАЙТЕ КУРСОР · СКРОЛЛ ВНИЗ",
     meta_skills:"004 — Скиллы", sk_t1:"Инструменты,", sk_t2:"которым я доверяю",
     sk_all:"Все", sk_be:"Backend", sk_fe:"Frontend", sk_data:"Данные", sk_devops:"DevOps", sk_ai:"AI", sk_design:"Дизайн",
     sk_core:"Основа", sk_strong:"Сильный", sk_work:"Изучаю",
@@ -1055,7 +1095,11 @@ const I18N = {
     srv_4n:"Process", srv_4ni:"Automation", srv_4d:"Replace manual work with code. Workflows, integrations, scrapers.",
     srv_5n:"DevOps &amp;", srv_5ni:"Cloud", srv_5d:"CI/CD, Docker, AWS, monitoring. Infrastructure that scales.",
     srv_6n:"Brand", srv_6ni:"Identity", srv_6d:"Logo, design system, premium portfolio. Premium presence.",
-    meta_3d:"003 — Stack in motion", sk3d_t1:"A universe of", sk3d_t2:"tools", sk3d_hint:"▸ MOVE CURSOR · SCROLL DOWN",
+    meta_3d:"003 — Stack in motion",
+    sk3d_s1a:"A universe of", sk3d_s1b:"tools",
+    sk3d_s2:"technologies in motion",
+    sk3d_s3a:"One", sk3d_s3b:"stack", sk3d_s3c:"all yours",
+    sk3d_hint:"▸ MOVE CURSOR · SCROLL DOWN",
     meta_skills:"004 — Skills", sk_t1:"Tools I", sk_t2:"trust",
     sk_all:"All", sk_be:"Backend", sk_fe:"Frontend", sk_data:"Data", sk_devops:"DevOps", sk_ai:"AI", sk_design:"Design",
     sk_core:"Core", sk_strong:"Strong", sk_work:"Learning",
@@ -1153,7 +1197,9 @@ function startHeroAnim(){
   if (!window.gsap) return;
   // Override CSS fallback animations with GSAP for finer control
   gsap.set(".hero-title .l span, .reveal-mask>span", {animation: "none", y: "110%"});
+  gsap.set(".hero-title em.dot", {animation: "none", opacity: 0, y: 20});
   gsap.to(".hero-title .l span", {y:"0%", duration:1.1, stagger:.08, ease:"power3.out"});
+  gsap.to(".hero-title em.dot", {opacity:1, y:0, duration:.6, delay:.55, ease:"power3.out"});
   gsap.to(".reveal-mask>span", {y:"0%", duration:1.2, stagger:.1, delay:.4, ease:"power3.out"});
   gsap.from(".hero-tag, .hero-bottom .col, .hero-scroll", {opacity:0, y:30, duration:1, stagger:.1, delay:.6, ease:"power2.out"});
   gsap.from(".widget", {opacity:0, scale:.7, duration:1, delay:1.2, stagger:.15, ease:"back.out(1.7)"});
@@ -1411,7 +1457,8 @@ function init3DSkills(){
     });
 
     let mx=0, my=0, tmx=0, tmy=0;
-    window.addEventListener("mousemove", e=>{
+    const skillsPinEl = document.getElementById("skillsPin");
+    (skillsPinEl || window).addEventListener("mousemove", e=>{
       const rect = canvas.getBoundingClientRect();
       tmx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
       tmy = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
@@ -1441,7 +1488,7 @@ function init3DSkills(){
       else if (!running){ running = true; requestAnimationFrame(loop); }
     });
 
-    // Scroll-driven camera zoom
+    // Scroll-driven camera zoom + progressive stage reveal
     if (window.gsap && window.ScrollTrigger){
       gsap.to(camera.position, {
         z: 8,
@@ -1451,6 +1498,27 @@ function init3DSkills(){
           start: "top bottom",
           end: "bottom top",
           scrub: 1
+        }
+      });
+
+      // Progressive stage switching across the 120% pin
+      const stages = document.querySelectorAll(".skills-stage");
+      const dots = document.querySelectorAll("#skillsProgress i");
+      let currentStage = 0;
+      const setStage = (idx) => {
+        if (idx === currentStage) return;
+        currentStage = idx;
+        stages.forEach((s, i) => s.classList.toggle("active", i === idx));
+        dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+      };
+      ScrollTrigger.create({
+        trigger: "#skillsPin",
+        start: "top top",
+        end: "+=120%",
+        onUpdate: (self) => {
+          const p = self.progress;
+          const idx = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
+          setStage(idx);
         }
       });
     }
@@ -1484,7 +1552,7 @@ function init3DSkills(){
     requestAnimationFrame(loop);
   }
   loop();
-  document.querySelectorAll("a, button, .srv-row, .faq-item, .bento-cell, .skill-tile, .work-card, .magnet, [data-magnet]").forEach(el=>{
+  document.querySelectorAll("a, button, .srv-row, .faq-item, .bento-cell, .skill-tile, .magnet, [data-magnet]").forEach(el=>{
     el.addEventListener("mouseenter", ()=>ring.classList.add("hover"));
     el.addEventListener("mouseleave", ()=>ring.classList.remove("hover"));
   });
@@ -1579,7 +1647,6 @@ document.querySelectorAll(".work-card").forEach(card=>{
   };
   card.addEventListener("click", action);
   card.addEventListener("keydown", e=>{ if (e.key === "Enter"){ e.preventDefault(); action(); }});
-  card.style.cursor = "none";
 });
 
 document.querySelectorAll("[data-magnet], .magnet").forEach(btn=>{

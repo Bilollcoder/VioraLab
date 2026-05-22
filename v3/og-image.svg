@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Bilol Khakimov — Atelier of one. VioraLab.">
+  <defs>
+    <!-- Subtle radial vignette -->
+    <radialGradient id="bg" cx="32%" cy="40%" r="85%">
+      <stop offset="0%" stop-color="#15151a"/>
+      <stop offset="55%" stop-color="#0a0a0b"/>
+      <stop offset="100%" stop-color="#050506"/>
+    </radialGradient>
+
+    <!-- Coral accent gradient (for inner depth on the dot) -->
+    <radialGradient id="dot" cx="35%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#ff7a55"/>
+      <stop offset="60%" stop-color="#ff4d2e"/>
+      <stop offset="100%" stop-color="#c5321b"/>
+    </radialGradient>
+
+    <!-- Faint grid pattern as the texture -->
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-width="1" stroke-opacity="0.025"/>
+    </pattern>
+
+    <!-- SVG-native grain via fractal noise -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1
+                                          0 0 0 0 1
+                                          0 0 0 0 1
+                                          0 0 0 0.06 0"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" filter="url(#grain)" opacity="0.55"/>
+
+  <!-- Soft coral glow on the right -->
+  <circle cx="1080" cy="120" r="220" fill="#ff4d2e" opacity="0.05"/>
+  <circle cx="1100" cy="540" r="180" fill="#ff4d2e" opacity="0.04"/>
+
+  <!-- Top meta row -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="16" fill="#8a8a90" letter-spacing="2">
+    <text x="80" y="78">ATELIER · 001</text>
+    <text x="1120" y="78" text-anchor="end">VIORALAB · 2026</text>
+  </g>
+
+  <!-- Hairline divider under meta -->
+  <line x1="80" y1="100" x2="1120" y2="100" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+
+  <!-- BILOL wordmark (left half) -->
+  <text x="80" y="360"
+        font-family="Geist, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+        font-weight="800"
+        font-size="220"
+        letter-spacing="-8"
+        fill="#f2efe8">BILOL</text>
+
+  <!-- Coral accent dot after the wordmark -->
+  <circle cx="755" cy="350" r="22" fill="url(#dot)"/>
+
+  <!-- Italic serif tagline -->
+  <text x="84" y="438"
+        font-family="'Instrument Serif', Georgia, 'Times New Roman', serif"
+        font-style="italic"
+        font-weight="400"
+        font-size="52"
+        fill="#cfcdc6">Atelier of one — VioraLab</text>
+
+  <!-- Right-side small label stack -->
+  <g font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="14" fill="#6e6e74" letter-spacing="2">
+    <text x="1120" y="300" text-anchor="end">FULLSTACK · AI</text>
+    <text x="1120" y="324" text-anchor="end">WEB · BOTS</text>
+    <text x="1120" y="348" text-anchor="end">TASHKENT — GLOBAL</text>
+  </g>
+
+  <!-- Status pill bottom-left -->
+  <g transform="translate(80,540)">
+    <rect x="0" y="0" width="248" height="44" rx="22" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1"/>
+    <circle cx="22" cy="22" r="5" fill="#ff4d2e">
+      <!-- static export, animation ignored by most renderers but harmless -->
+    </circle>
+    <text x="42" y="28"
+          font-family="ui-monospace, 'SF Mono', Menlo, monospace"
+          font-size="14"
+          letter-spacing="2"
+          fill="#e6e4dd">Q2 / 2026 — OPEN</text>
+  </g>
+
+  <!-- Bottom-right URL mark -->
+  <text x="1120" y="568"
+        text-anchor="end"
+        font-family="ui-monospace, 'SF Mono', Menlo, monospace"
+        font-size="16"
+        letter-spacing="2"
+        fill="#8a8a90">bilol.dev</text>
+</svg>

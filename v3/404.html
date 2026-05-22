@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0a0a0b" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="description" content="404 — page lost in transit. Find your way back to the atelier." />
+<title>404 · Page lost — Bilol Khakimov</title>
+
+<link rel="canonical" href="https://bilol.dev/404" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0a0b'/%3E%3Ctext x='50' y='66' font-family='Geist, sans-serif' font-size='52' font-weight='600' text-anchor='middle' fill='%23f2efe8'%3E4%3C/text%3E%3Ccircle cx='74' cy='70' r='6' fill='%23ff4d2e'/%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+<!-- Reuse design tokens (palette, typography, base) from main stylesheet -->
+<link rel="stylesheet" href="styles.css" />
+
+<style>
+  /* =====================================================
+     404 — scoped overrides + page-specific composition
+     ===================================================== */
+
+  /* Force dark theme regardless of saved preference */
+  html[data-theme="dark"] body{ background: var(--bg); color: var(--ink); }
+
+  /* Reset body state — main site uses .is-loading; we don't */
+  body.lost{
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 100svh;
+    background: var(--bg);
+    font-family: var(--font-display);
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* Vignette behind everything */
+  body.lost::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(120% 80% at 50% 30%, transparent 0%, var(--bg) 75%),
+      radial-gradient(60% 40% at 50% 100%, rgba(255, 77, 46, 0.07), transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* === Scene canvases ============================== */
+  .x-scene,
+  .x-dust{
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+  }
+  .x-scene{ z-index: 0; opacity: 0.85; }
+  .x-dust{ z-index: 2; opacity: 0.5; mix-blend-mode: screen; }
+
+  .x-grain{
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image:
+      repeating-conic-gradient(from 0deg, rgba(255,255,255,0.5) 0deg 1deg, transparent 1deg 3deg);
+    mix-blend-mode: overlay;
+  }
+
+  /* === Top bar ====================================== */
+  .x-bar{
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(16px, 2.5vw, 28px) var(--pad-x);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    pointer-events: none;
+  }
+  .x-bar > *{ pointer-events: auto; }
+
+  .x-mark{
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    color: var(--ink);
+  }
+  .x-mark .dot{
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+    align-self: center;
+    margin: 0 1px 4px 1px;
+  }
+  .x-mark span.tail{ color: var(--ink-dim); font-weight: 400; }
+  .x-mark:hover .dot{ animation: dotPulse 0.6s var(--ease-out); }
+  @keyframes dotPulse{
+    0%{ transform: scale(1); }
+    50%{ transform: scale(1.6); background: var(--accent-2); }
+    100%{ transform: scale(1); }
+  }
+
+  .x-meta{
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .x-meta .sep{ opacity: 0.4; }
+  .x-meta .err{
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .x-clock{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .x-clock i{
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent-3);
+    display: inline-block;
+    box-shadow: 0 0 8px var(--accent-3);
+    animation: livepulse 2s ease-in-out infinite;
+  }
+  @keyframes livepulse{
+    0%, 100%{ opacity: 0.6; transform: scale(1); }
+    50%{ opacity: 1; transform: scale(1.3); }
+  }
+
+  /* === Layout ======================================= */
+  .x-wrap{
+    position: relative;
+    z-index: 10;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: clamp(96px, 14vh, 140px) var(--pad-x) clamp(48px, 8vh, 96px);
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(40px, 6vh, 72px);
+  }
+
+  /* === Hero block =================================== */
+  .x-hero{
+    display: grid;
+    gap: clamp(20px, 3vh, 36px);
+    text-align: center;
+    place-items: center;
+    margin-top: clamp(16px, 4vh, 48px);
+  }
+
+  .x-tag{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(242, 239, 232, 0.02);
+    backdrop-filter: blur(6px);
+  }
+  .x-tag i{
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+    animation: livepulse 1.6s ease-in-out infinite;
+  }
+
+  /* The 404 number itself */
+  .x-num{
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(140px, 32vw, 460px);
+    line-height: 0.82;
+    letter-spacing: -0.06em;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: clamp(2px, 0.6vw, 14px);
+    user-select: none;
+    -webkit-user-select: none;
+    position: relative;
+  }
+  .x-num span{
+    display: inline-block;
+    will-change: transform, filter;
+  }
+  .x-num .ital{
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    transform: translateY(-0.02em);
+    text-shadow: 0 0 32px rgba(255, 77, 46, 0.35);
+  }
+
+  /* Animated jitter on whole number */
+  @keyframes numFloat{
+    0%, 100%{ transform: translate3d(0, 0, 0); }
+    50%{ transform: translate3d(0, -6px, 0); }
+  }
+  .x-num{ animation: numFloat 6s var(--ease-in-out) infinite; }
+
+  /* Subtitle with glitch */
+  .x-glitch{
+    position: relative;
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(28px, 5vw, 56px);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .x-glitch em{
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .x-glitch::before,
+  .x-glitch::after{
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+  .x-glitch::before{
+    color: #ff4d2e;
+    transform: translate(-2px, 0);
+    clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+    animation: glitchA 3.6s steps(1, end) infinite;
+  }
+  .x-glitch::after{
+    color: #00d8ff;
+    transform: translate(2px, 0);
+    clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+    animation: glitchB 3.6s steps(1, end) infinite;
+  }
+  @keyframes glitchA{
+    0%, 92%, 100%{ transform: translate(0,0); clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
+    93%{ transform: translate(-3px, -1px); clip-path: polygon(0 8%, 100% 8%, 100% 22%, 0 22%); }
+    94%{ transform: translate(2px, 1px);   clip-path: polygon(0 40%, 100% 40%, 100% 52%, 0 52%); }
+    95%{ transform: translate(-2px, 0);    clip-path: polygon(0 70%, 100% 70%, 100% 82%, 0 82%); }
+    96%{ transform: translate(3px, -1px);  clip-path: polygon(0 12%, 100% 12%, 100% 40%, 0 40%); }
+    97%{ transform: translate(-1px, 1px);  clip-path: polygon(0 55%, 100% 55%, 100% 75%, 0 75%); }
+  }
+  @keyframes glitchB{
+    0%, 92%, 100%{ transform: translate(0,0); clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); }
+    93%{ transform: translate(2px, 1px);   clip-path: polygon(0 60%, 100% 60%, 100% 75%, 0 75%); }
+    94%{ transform: translate(-3px, 0);    clip-path: polygon(0 25%, 100% 25%, 100% 38%, 0 38%); }
+    95%{ transform: translate(1px, -1px);  clip-path: polygon(0 80%, 100% 80%, 100% 92%, 0 92%); }
+    96%{ transform: translate(-2px, 1px);  clip-path: polygon(0 5%, 100% 5%, 100% 18%, 0 18%); }
+    97%{ transform: translate(3px, 0);     clip-path: polygon(0 45%, 100% 45%, 100% 62%, 0 62%); }
+  }
+
+  .x-lead{
+    max-width: 540px;
+    margin: 0 auto;
+    color: var(--ink-dim);
+    font-size: clamp(15px, 1.4vw, 17px);
+    line-height: 1.55;
+  }
+  .x-lead em{
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  /* === CTAs ========================================= */
+  .x-cta{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 8px;
+  }
+  .x-cta .btn{
+    /* override default oversized padding from main site for this page */
+    padding: 16px 22px;
+    min-height: 48px;
+    font-size: 11px;
+  }
+  .x-cta .btn svg{ width: 14px; height: 14px; }
+  .x-cta .btn-solid{ background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .x-cta .btn-solid:hover{ background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .x-cta .btn-ghost:hover{ border-color: var(--ink); }
+
+  /* === Recent / suggestions ========================= */
+  .x-recent{
+    display: grid;
+    gap: 24px;
+  }
+  .x-recent-head{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .x-recent-title{
+    font-family: var(--font-display);
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .x-recent-title em{
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+  .x-recent-sub{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .x-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--r-2);
+    overflow: hidden;
+  }
+
+  .x-card{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px 22px 20px;
+    background: var(--bg);
+    color: var(--ink);
+    transition: background 0.4s var(--ease-out), color 0.4s var(--ease-out);
+    min-height: 180px;
+    overflow: hidden;
+  }
+  .x-card::before{
+    content: "";
+    position: absolute;
+    inset: auto -20% -60% -20%;
+    height: 140%;
+    background: radial-gradient(60% 60% at 50% 100%, var(--g1, var(--accent)), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-out);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .x-card:hover::before{ opacity: 0.18; }
+  .x-card:hover{ background: var(--bg-2); }
+
+  .x-card > *{ position: relative; z-index: 1; }
+
+  .x-card-top{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .x-card-num{
+    color: var(--ink-dim);
+    font-variant-numeric: tabular-nums;
+  }
+  .x-card-tag{
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink-dim);
+  }
+
+  .x-card-name{
+    font-family: var(--font-display);
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  .x-card-name em{
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .x-card-bottom{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .x-card-arrow{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    transition: transform 0.4s var(--ease-out), background 0.3s, color 0.3s, border-color 0.3s;
+  }
+  .x-card:hover .x-card-arrow{
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+    transform: translate(3px, -3px);
+  }
+
+  /* === Footer ======================================= */
+  .x-foot{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .x-foot .ital{
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 14px;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--ink-dim);
+  }
+  .x-foot .err-id{ color: var(--accent); }
+
+  /* === Reduced motion =============================== */
+  @media (prefers-reduced-motion: reduce){
+    .x-scene, .x-dust{ display: none !important; }
+    .x-num{ animation: none !important; }
+    .x-glitch::before, .x-glitch::after{ animation: none !important; opacity: 0; }
+    .x-tag i, .x-clock i{ animation: none !important; }
+    *{ transition-duration: 0.01ms !important; }
+  }
+
+  /* === Mobile ======================================= */
+  @media (max-width: 700px){
+    .x-bar{ font-size: 10px; padding: 14px 20px; }
+    .x-mark{ font-size: 16px; }
+    .x-meta{ gap: 10px; }
+    .x-meta .desktop-only{ display: none; }
+    .x-wrap{ padding-top: 88px; }
+    .x-num{ letter-spacing: -0.05em; }
+    .x-grid{ grid-template-columns: repeat(2, 1fr); }
+    .x-card{ min-height: 150px; padding: 18px; }
+    .x-foot{ font-size: 10px; }
+    .x-foot .ital{ font-size: 13px; flex: 1 1 100%; order: -1; }
+  }
+
+  @media (max-width: 460px){
+    .x-grid{ grid-template-columns: 1fr; }
+    .x-cta{ flex-direction: column; align-items: stretch; }
+    .x-cta .btn{ justify-content: center; }
+  }
+</style>
+</head>
+
+<body class="lost">
+
+  <!-- ========== BACKGROUND LAYERS ========== -->
+  <canvas class="x-scene" id="xScene" aria-hidden="true"></canvas>
+  <canvas class="x-dust"  id="xDust"  aria-hidden="true"></canvas>
+  <div    class="x-grain"               aria-hidden="true"></div>
+
+  <!-- ========== TOP BAR ========== -->
+  <header class="x-bar" role="banner">
+    <a class="x-mark" href="/v3/" aria-label="Bilol — back to home">
+      <span>B</span><span class="dot" aria-hidden="true"></span><span class="tail">ilol</span>
+    </a>
+    <div class="x-meta">
+      <span class="err">ERR · 404</span>
+      <span class="sep desktop-only">/</span>
+      <span class="desktop-only">trace lost</span>
+      <span class="sep">/</span>
+      <span class="x-clock"><i aria-hidden="true"></i><span id="xClock">--:--</span><span>UZT</span></span>
+    </div>
+  </header>
+
+  <!-- ========== MAIN ========== -->
+  <main class="x-wrap" role="main">
+
+    <!-- HERO -->
+    <section class="x-hero" aria-labelledby="xHeading">
+      <span class="x-tag"><i aria-hidden="true"></i>Signal lost · trying to recover</span>
+
+      <h1 class="x-num" aria-label="Error 404 — page not found" id="xHeading">
+        <span data-d="4">4</span><span class="ital" data-d="0" aria-hidden="true">0</span><span data-d="4">4</span>
+      </h1>
+
+      <p class="x-glitch" data-text="Page lost.">Page <em>lost</em>.</p>
+
+      <p class="x-lead">
+        The page you tried to reach drifted off the map. It may have been moved,
+        renamed, or quietly retired. <em>Nothing was your fault</em> — the
+        atelier just keeps changing its mind.
+      </p>
+
+      <div class="x-cta">
+        <a class="btn btn-solid" href="/v3/" data-cursor="Home">
+          <span>Go home</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 13L13 3M13 3H6M13 3v7"/>
+          </svg>
+        </a>
+        <a class="btn btn-ghost" href="/v3/#work" data-cursor="Work">
+          <span>Browse work</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 13L13 3M13 3H6M13 3v7"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- RECENT -->
+    <section class="x-recent" aria-labelledby="xRecentTitle">
+      <header class="x-recent-head">
+        <h2 class="x-recent-title" id="xRecentTitle">
+          Or wander into <em>recent</em> work.
+        </h2>
+        <span class="x-recent-sub">5 case studies · live</span>
+      </header>
+
+      <ul class="x-grid" role="list">
+        <li>
+          <a class="x-card" href="/v3/#case/smartassist" style="--g1:#ff4d2e">
+            <div class="x-card-top">
+              <span class="x-card-num">01</span>
+              <span class="x-card-tag">AI · SaaS</span>
+            </div>
+            <h3 class="x-card-name">Smart<em>Assist</em></h3>
+            <div class="x-card-bottom">
+              <span>2025 · 4 mo</span>
+              <span class="x-card-arrow" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M3 13L13 3M13 3H6M13 3v7"/>
+                </svg>
+              </span>
+            </div>
+          </a>
+        </li>
+
+        <li>
+          <a class="x-card" href="/v3/#case/orderbot" style="--g1:#1d6f4a">
+            <div class="x-card-top">
+              <span class="x-card-num">02</span>
+              <span class="x-card-tag">Bot · Commerce</span>
+            </div>
+            <h3 class="x-card-name">Order<em>Bot</em></h3>
+            <div class="x-card-bottom">
+              <span>2025 · 50K dau</span>
+              <span class="x-card-arrow" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M3 13L13 3M13 3H6M13 3v7"/>
+                </svg>
+              </span>
+            </div>
+          </a>
+        </li>
+
+        <li>
+          <a class="x-card" href="/v3/#case/eduflow" style="--g1:#7c5cff">
+            <div class="x-card-top">
+              <span class="x-card-num">03</span>
+              <span class="x-card-tag">Web · EdTech</span>
+            </div>
+            <h3 class="x-card-name">Edu<em>Flow</em></h3>
+            <div class="x-card-bottom">
+              <span>2024 · 20K users</span>
+              <span class="x-card-arrow" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M3 13L13 3M13 3H6M13 3v7"/>
+                </svg>
+              </span>
+            </div>
+          </a>
+        </li>
+
+        <li>
+          <a class="x-card" href="/v3/#case/finapi" style="--g1:#0f4dff">
+            <div class="x-card-top">
+              <span class="x-card-num">04</span>
+              <span class="x-card-tag">API · Fintech</span>
+            </div>
+            <h3 class="x-card-name">Fin<em>API</em></h3>
+            <div class="x-card-bottom">
+              <span>2024 · 99.98% sla</span>
+              <span class="x-card-arrow" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M3 13L13 3M13 3H6M13 3v7"/>
+                </svg>
+              </span>
+            </div>
+          </a>
+        </li>
+
+        <li>
+          <a class="x-card" href="/v3/#case/marketplace" style="--g1:#c9ff00">
+            <div class="x-card-top">
+              <span class="x-card-num">05</span>
+              <span class="x-card-tag">SaaS · B2B</span>
+            </div>
+            <h3 class="x-card-name">Market<em>Place</em></h3>
+            <div class="x-card-bottom">
+              <span>2025 · $2M GMV</span>
+              <span class="x-card-arrow" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M3 13L13 3M13 3H6M13 3v7"/>
+                </svg>
+              </span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="x-foot" role="contentinfo">
+      <span class="err-id">REQ · <span id="xReqId">000-000</span></span>
+      <span class="ital">Designed and built in Tashkent</span>
+      <span>© <span id="xYear">2026</span> Bilol Khakimov · VioraLab</span>
+    </footer>
+
+  </main>
+
+  <!-- ========== EXTERNAL LIBS ========== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- ========== INLINE LOGIC ========== -->
+  <script>
+  (function(){
+    'use strict';
+
+    var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---------- Live Tashkent clock ---------- */
+    var clockEl = document.getElementById('xClock');
+    function tick(){
+      try {
+        var d = new Date();
+        var fmt = new Intl.DateTimeFormat('en-GB', {
+          hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Tashkent'
+        });
+        clockEl.textContent = fmt.format(d);
+      } catch(e){
+        var d2 = new Date();
+        clockEl.textContent = String(d2.getHours()).padStart(2,'0') + ':' + String(d2.getMinutes()).padStart(2,'0');
+      }
+    }
+    tick();
+    setInterval(tick, 30000);
+
+    /* ---------- Year + request id ---------- */
+    document.getElementById('xYear').textContent = new Date().getFullYear();
+    var rid = (Math.random().toString(36).slice(2, 5) + '-' + Math.random().toString(36).slice(2, 5)).toUpperCase();
+    document.getElementById('xReqId').textContent = rid;
+
+    if (REDUCED) return; // skip Three.js + dust + glitch jitter
+
+    /* ---------- Three.js: glitching torus knot ---------- */
+    (function initScene(){
+      if (typeof THREE === 'undefined') return;
+      var canvas = document.getElementById('xScene');
+      if (!canvas) return;
+
+      var renderer, scene, camera, group, mainMesh, ghostA, ghostB, raf;
+      var w = window.innerWidth, h = window.innerHeight;
+
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+      } catch(e){ return; }
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(w, h, false);
+      renderer.setClearColor(0x000000, 0);
+
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(50, w / h, 0.1, 100);
+      camera.position.set(0, 0, 4.2);
+
+      group = new THREE.Group();
+      scene.add(group);
+
+      // Main wireframe torus knot — uses Geist-style minimalism
+      var geo = new THREE.TorusKnotGeometry(1.05, 0.32, 140, 18, 2, 3);
+      var wire = new THREE.WireframeGeometry(geo);
+
+      var matMain = new THREE.LineBasicMaterial({
+        color: 0xf2efe8,
+        transparent: true,
+        opacity: 0.55
+      });
+      mainMesh = new THREE.LineSegments(wire, matMain);
+      group.add(mainMesh);
+
+      // Coral ghost — chromatic split (right)
+      var matA = new THREE.LineBasicMaterial({
+        color: 0xff4d2e,
+        transparent: true,
+        opacity: 0.42,
+        blending: THREE.AdditiveBlending
+      });
+      ghostA = new THREE.LineSegments(wire, matA);
+      ghostA.position.x = 0.018;
+      group.add(ghostA);
+
+      // Cyan ghost — chromatic split (left)
+      var matB = new THREE.LineBasicMaterial({
+        color: 0x00d8ff,
+        transparent: true,
+        opacity: 0.30,
+        blending: THREE.AdditiveBlending
+      });
+      ghostB = new THREE.LineSegments(wire, matB);
+      ghostB.position.x = -0.018;
+      group.add(ghostB);
+
+      // Soft fill via tiny wire icosahedron behind it for depth
+      var ico = new THREE.IcosahedronGeometry(2.4, 1);
+      var icoWire = new THREE.WireframeGeometry(ico);
+      var icoMat = new THREE.LineBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.04
+      });
+      var halo = new THREE.LineSegments(icoWire, icoMat);
+      scene.add(halo);
+
+      var glitchUntil = 0;
+      var nextGlitch  = performance.now() + 2400 + Math.random() * 2200;
+
+      function onResize(){
+        w = window.innerWidth; h = window.innerHeight;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      window.addEventListener('resize', onResize, { passive: true });
+
+      var t0 = performance.now();
+      function loop(now){
+        raf = requestAnimationFrame(loop);
+        var t = (now - t0) / 1000;
+
+        // gentle rotation
+        group.rotation.x = Math.sin(t * 0.18) * 0.35 + 0.2;
+        group.rotation.y = t * 0.18;
+        group.rotation.z = Math.cos(t * 0.12) * 0.12;
+
+        // breathing pulse
+        var pulse = 1 + Math.sin(t * 1.4) * 0.025;
+        group.scale.setScalar(pulse);
+
+        halo.rotation.y = -t * 0.06;
+        halo.rotation.x = t * 0.04;
+
+        // glitch trigger: occasional jitter window
+        if (now > nextGlitch && now > glitchUntil){
+          glitchUntil = now + 140 + Math.random() * 160;
+          nextGlitch  = now + 2400 + Math.random() * 3200;
+        }
+
+        if (now < glitchUntil){
+          var jx = (Math.random() - 0.5) * 0.18;
+          var jy = (Math.random() - 0.5) * 0.10;
+          ghostA.position.x = 0.018 + jx;
+          ghostA.position.y = jy;
+          ghostB.position.x = -0.018 - jx;
+          ghostB.position.y = -jy;
+          mainMesh.position.x = (Math.random() - 0.5) * 0.04;
+          // randomly hide segments by toggling opacity for stutter
+          matMain.opacity = 0.35 + Math.random() * 0.4;
+        } else {
+          // ease back
+          ghostA.position.x += (0.018 - ghostA.position.x) * 0.2;
+          ghostA.position.y += (0      - ghostA.position.y) * 0.2;
+          ghostB.position.x += (-0.018 - ghostB.position.x) * 0.2;
+          ghostB.position.y += (0      - ghostB.position.y) * 0.2;
+          mainMesh.position.x += (0 - mainMesh.position.x) * 0.2;
+          matMain.opacity += (0.55 - matMain.opacity) * 0.1;
+        }
+
+        renderer.render(scene, camera);
+      }
+      raf = requestAnimationFrame(loop);
+
+      // Pause when tab hidden to save battery
+      document.addEventListener('visibilitychange', function(){
+        if (document.hidden){
+          if (raf){ cancelAnimationFrame(raf); raf = null; }
+        } else if (!raf){
+          t0 = performance.now() - 1000;
+          raf = requestAnimationFrame(loop);
+        }
+      });
+    })();
+
+    /* ---------- Particle dust (2D canvas) ---------- */
+    (function initDust(){
+      var canvas = document.getElementById('xDust');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var w, h, particles = [], COUNT;
+
+      function resize(){
+        w = window.innerWidth; h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        canvas.style.width = w + 'px';
+        canvas.style.height = h + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        COUNT = Math.min(90, Math.floor((w * h) / 22000));
+        particles.length = 0;
+        for (var i = 0; i < COUNT; i++) particles.push(spawn(true));
+      }
+
+      function spawn(initial){
+        return {
+          x: Math.random() * w,
+          y: initial ? Math.random() * h : h + 8,
+          r: Math.random() * 1.4 + 0.2,
+          vy: -(0.08 + Math.random() * 0.32),
+          vx: (Math.random() - 0.5) * 0.08,
+          a:  Math.random() * 0.55 + 0.05,
+          tw: Math.random() * Math.PI * 2,
+          tws: 0.005 + Math.random() * 0.01
+        };
+      }
+
+      function step(){
+        ctx.clearRect(0, 0, w, h);
+        for (var i = 0; i < particles.length; i++){
+          var p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.tw += p.tws;
+          if (p.y < -10 || p.x < -10 || p.x > w + 10){
+            particles[i] = spawn(false);
+            continue;
+          }
+          var twinkle = (Math.sin(p.tw) + 1) * 0.5;
+          ctx.beginPath();
+          ctx.fillStyle = 'rgba(242, 239, 232, ' + (p.a * (0.3 + twinkle * 0.7)).toFixed(3) + ')';
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        raf = requestAnimationFrame(step);
+      }
+
+      var raf;
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+      raf = requestAnimationFrame(step);
+
+      document.addEventListener('visibilitychange', function(){
+        if (document.hidden){
+          if (raf){ cancelAnimationFrame(raf); raf = null; }
+        } else if (!raf){
+          raf = requestAnimationFrame(step);
+        }
+      });
+    })();
+
+    /* ---------- Number jitter on hover ---------- */
+    var num = document.querySelector('.x-num');
+    if (num){
+      num.addEventListener('pointerenter', function(){
+        num.querySelectorAll('span').forEach(function(s, i){
+          s.animate(
+            [
+              { transform: 'translate(0,0)' },
+              { transform: 'translate(' + ((Math.random()-0.5)*8).toFixed(1) + 'px, ' + ((Math.random()-0.5)*6).toFixed(1) + 'px)' },
+              { transform: 'translate(0,0)' }
+            ],
+            { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)', delay: i * 30 }
+          );
+        });
+      });
+    }
+
+  })();
+  </script>
+
+</body>
+</html>

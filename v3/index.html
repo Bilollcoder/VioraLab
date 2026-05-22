@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<!-- i18n: data-i18n keys + data-i18n-attr for attribute translation -->
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0a0a0b" />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Bilol Khakimov" />
+<meta name="description" content="Bilol Khakimov — Atelier of one. Premium digital products, AI engineering, and bespoke software for ambitious teams worldwide." />
+<title>Bilol Khakimov — Atelier · VioraLab</title>
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Bilol Khakimov — Atelier of one" />
+<meta property="og:description" content="Premium digital products. AI, web, bots, automation." />
+<meta property="og:url" content="https://bilol.dev/" />
+<meta property="og:image" content="https://bilol.dev/v3/og-image.svg" />
+<meta property="og:image:type" content="image/svg+xml" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Bilol Khakimov — Atelier of one. VioraLab." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://bilol.dev/v3/og-image.svg" />
+<meta name="twitter:image:alt" content="Bilol Khakimov — Atelier of one. VioraLab." />
+
+<link rel="canonical" href="https://bilol.dev/" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0a0b'/%3E%3Ctext x='50' y='66' font-family='Geist, sans-serif' font-size='52' font-weight='600' text-anchor='middle' fill='%23f2efe8'%3EB%3C/text%3E%3Ccircle cx='74' cy='70' r='6' fill='%23ff4d2e'/%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="styles.css" />
+
+<!-- Theme: apply ASAP to avoid flash of dark on light load -->
+<script>
+  (function(){
+    try {
+      var saved = localStorage.getItem('folio.theme');
+      var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      var theme = saved || (prefersLight ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch(e){}
+  })();
+</script>
+
+<!-- i18n: set <html lang> ASAP from saved pref or browser locale (default UZ) -->
+<script>
+  (function(){
+    try {
+      var saved = localStorage.getItem('folio.lang');
+      var lang = saved;
+      if (!lang){
+        var nav = (navigator.language || navigator.userLanguage || 'uz').toLowerCase();
+        if (nav.indexOf('ru') === 0) lang = 'ru';
+        else if (nav.indexOf('en') === 0) lang = 'en';
+        else lang = 'uz';
+      }
+      if (lang !== 'uz' && lang !== 'ru' && lang !== 'en') lang = 'uz';
+      document.documentElement.setAttribute('lang', lang);
+    } catch(e){}
+  })();
+</script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Bilol Khakimov","jobTitle":"Fullstack Engineer","url":"https://bilol.dev/","worksFor":{"@type":"Organization","name":"VioraLab"},"address":{"@type":"PostalAddress","addressLocality":"Tashkent","addressCountry":"UZ"},"knowsLanguage":["uz","ru","en"]}
+</script>
+</head>
+<body class="is-loading">
+
+<noscript>
+  <style>
+    .loader, .cursor, .cursor-trail, .bg-canvas, #stackCanvas, #heroCanvas{ display: none !important; }
+    body{ overflow: auto !important; }
+    .is-loading{ overflow: auto !important; }
+    /* Show all reveal-target content immediately when JS is unavailable */
+    .hero-title .char, [data-split] .split-char{ transform: none !important; animation: none !important; }
+    [data-reveal]{ opacity: 1 !important; transform: none !important; animation: none !important; }
+  </style>
+</noscript>
+
+<!-- ========== LOADER ========== -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <div class="loader-meta">
+      <span>Atelier 001</span>
+      <span>VioraLab · 2026</span>
+    </div>
+    <div class="loader-num">
+      <span class="loader-digits" id="loaderDigits">000</span>
+      <span class="loader-pct">%</span>
+    </div>
+    <div class="loader-bar"><i id="loaderBar"></i></div>
+    <div class="loader-status">
+      <span id="loaderStatus">Initializing</span>
+      <span class="loader-spinner" aria-hidden="true"></span>
+    </div>
+  </div>
+  <div class="loader-curtain"></div>
+</div>
+
+<!-- ========== GRAIN + 3D BACKGROUND ========== -->
+<canvas class="bg-canvas" id="bgCanvas" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ========== LIVE STATUS WIDGET ========== -->
+<aside class="live-widget" id="liveWidget" aria-label="Currently building">
+  <span class="live-dot" aria-hidden="true"></span>
+  <span class="live-label" data-i18n="live.label">Now building</span>
+  <span class="live-divider" aria-hidden="true"></span>
+  <span class="live-rotator" id="liveRotator">
+    <span class="live-item">FastAPI checkout flow</span>
+  </span>
+</aside>
+
+<!-- ========== CURSOR ========== -->
+<div class="cursor" id="cursor" aria-hidden="true">
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+  <span class="cursor-text" id="cursorText"></span>
+</div>
+
+<!-- ========== SCROLL PROGRESS ========== -->
+<div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+<!-- ========== NAV ========== -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav-mark" aria-label="Home">
+    <span class="mark-letter">B</span>
+    <span class="mark-dot"></span>
+    <span class="mark-text">ilol</span>
+  </a>
+
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#work"><span data-text="Work" data-i18n="nav.work">Work</span></a>
+    <a href="#atelier"><span data-text="Atelier" data-i18n="nav.atelier">Atelier</span></a>
+    <a href="#process"><span data-text="Process" data-i18n="nav.process">Process</span></a>
+    <a href="#contact"><span data-text="Contact" data-i18n="nav.contact">Contact</span></a>
+  </nav>
+
+  <div class="nav-side">
+    <span class="nav-clock" aria-label="Tashkent time">
+      <i class="clock-dot"></i>
+      <span id="navClock">--:--</span>
+      <span class="clock-label">UZT</span>
+    </span>
+    <div class="nav-lang" id="langSwitcher" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-lang="uz">UZ</button>
+      <button type="button" class="lang-btn" data-lang="ru">RU</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+    <button class="nav-theme" id="themeToggle" aria-label="Toggle theme" title="Toggle theme" data-i18n-attr="aria-label:nav.themeToggle,title:nav.themeToggle">
+      <svg class="theme-icon icon-moon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M14 9.5A6 6 0 016.5 2 6 6 0 1014 9.5z" fill="currentColor"/>
+      </svg>
+      <svg class="theme-icon icon-sun" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <circle cx="8" cy="8" r="3" fill="currentColor"/>
+        <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <line x1="8" y1="1" x2="8" y2="3"/>
+          <line x1="8" y1="13" x2="8" y2="15"/>
+          <line x1="1" y1="8" x2="3" y2="8"/>
+          <line x1="13" y1="8" x2="15" y2="8"/>
+          <line x1="3.2" y1="3.2" x2="4.6" y2="4.6"/>
+          <line x1="11.4" y1="11.4" x2="12.8" y2="12.8"/>
+          <line x1="3.2" y1="12.8" x2="4.6" y2="11.4"/>
+          <line x1="11.4" y1="4.6" x2="12.8" y2="3.2"/>
+        </g>
+      </svg>
+    </button>
+    <button class="nav-burger" id="burger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ========== MOBILE MENU ========== -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <nav class="mm-list">
+    <a href="#work" data-num="01"><span class="mm-word" data-i18n="nav.work">Work</span></a>
+    <a href="#atelier" data-num="02"><span class="mm-word" data-i18n="nav.atelier">Atelier</span></a>
+    <a href="#process" data-num="03"><span class="mm-word" data-i18n="nav.process">Process</span></a>
+    <a href="#contact" data-num="04"><span class="mm-word" data-i18n="nav.contact">Contact</span></a>
+  </nav>
+  <div class="nav-lang nav-lang-mobile" id="langSwitcherMobile" role="group" aria-label="Language">
+    <button type="button" class="lang-btn" data-lang="uz">UZ</button>
+    <button type="button" class="lang-btn" data-lang="ru">RU</button>
+    <button type="button" class="lang-btn" data-lang="en">EN</button>
+  </div>
+  <div class="mm-foot">
+    <a href="mailto:azamatkhakimov366@gmail.com" data-i18n="mm.email">Email</a>
+    <a href="https://t.me/bilol_dev" target="_blank" rel="noopener" data-i18n="mm.telegram">Telegram</a>
+    <a href="https://github.com/bilol-dev" target="_blank" rel="noopener" data-i18n="mm.github">GitHub</a>
+  </div>
+</div>
+
+<main id="top" class="main">
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <canvas id="heroCanvas"></canvas>
+      <canvas id="heroTrail"></canvas>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-tag">
+        <i class="dot-pulse"></i>
+        <span data-i18n="hero.available">Available · Q2 2026</span>
+      </div>
+
+      <h1 class="hero-title" id="heroTitle">
+        <span class="line">
+          <span class="line-inner">
+            <span class="char">A</span><span class="char">t</span><span class="char">e</span><span class="char">l</span><span class="char">i</span><span class="char">e</span><span class="char">r</span>
+          </span>
+        </span>
+        <span class="line">
+          <span class="line-inner">
+            <span class="char ital">o</span><span class="char ital">f</span>
+            <span class="char-space">&nbsp;</span>
+            <span class="char ital">o</span><span class="char ital">n</span><span class="char ital">e</span><span class="char accent">.</span>
+          </span>
+        </span>
+      </h1>
+
+      <div class="hero-meta">
+        <div class="hero-bio">
+          <p data-reveal data-i18n="hero.bio">
+            <strong>Bilol Khakimov</strong> — fullstack engineer va <em>VioraLab</em> studiyasi asoschisi. Premium raqamli mahsulotlar: AI tizimlar, web platformalar, telegram imperiyalari.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat" data-reveal>
+            <span class="stat-num" data-count="04">00</span>
+            <span class="stat-plus">+</span>
+            <span class="stat-lbl" data-i18n="hero.stat.years">Years of craft</span>
+          </div>
+          <div class="stat" data-reveal>
+            <span class="stat-num" data-count="32">00</span>
+            <span class="stat-plus">+</span>
+            <span class="stat-lbl" data-i18n="hero.stat.shipped">Shipped products</span>
+          </div>
+          <div class="stat" data-reveal>
+            <span class="stat-num">∞</span>
+            <span class="stat-lbl" data-i18n="hero.stat.curiosity">Curiosity</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="hero-scroll" data-cursor="Scroll" aria-label="Scroll down" data-i18n-attr="aria-label:hero.scroll">
+      <span data-i18n="hero.scroll">Scroll</span>
+      <svg width="14" height="32" viewBox="0 0 14 32"><path d="M7 1v28M1 23l6 7 6-7" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>
+    </button>
+  </section>
+
+  <!-- ========== TICKER ========== -->
+  <section class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker">
+      <span>Selected work</span><i class="ticker-dot"></i>
+      <span class="ital">2025 — 2026</span><i class="ticker-dot"></i>
+      <span>AI · Web · Bots · Automation</span><i class="ticker-dot"></i>
+      <span class="ital">Tashkent — Global</span><i class="ticker-dot"></i>
+      <span>Selected work</span><i class="ticker-dot"></i>
+      <span class="ital">2025 — 2026</span><i class="ticker-dot"></i>
+      <span>AI · Web · Bots · Automation</span><i class="ticker-dot"></i>
+      <span class="ital">Tashkent — Global</span><i class="ticker-dot"></i>
+    </div>
+  </section>
+
+  <!-- ========== WORK ========== -->
+  <section class="work" id="work">
+    <header class="sec-head">
+      <span class="sec-num" data-reveal><i></i><span data-i18n="work.num">02 / Work</span></span>
+      <h2 class="sec-title" data-split data-i18n="work.title">
+        <span>Selected</span> <em>launches</em><span class="accent">.</span>
+      </h2>
+      <p class="sec-lead" data-reveal data-i18n="work.lead">A small slice of recent work. Each one was scoped, designed, built, and shipped end-to-end from this studio.</p>
+    </header>
+
+    <div class="work-stage" id="workStage">
+      <div class="work-track" id="workTrack">
+
+        <article class="proj" data-project="smartassist" data-cursor="View case" style="--g1:#ff4d2e;--g2:#7b1c0a">
+          <div class="proj-visual">
+            <div class="proj-grid">
+              <span style="--gx:1;--gy:1"></span><span style="--gx:2;--gy:1"></span><span style="--gx:3;--gy:1"></span>
+              <span style="--gx:1;--gy:2"></span><span style="--gx:2;--gy:2"></span><span style="--gx:3;--gy:2"></span>
+              <span style="--gx:1;--gy:3"></span><span style="--gx:2;--gy:3"></span><span style="--gx:3;--gy:3"></span>
+            </div>
+            <div class="proj-tag">AI · SaaS</div>
+          </div>
+          <div class="proj-content">
+            <span class="proj-num">01</span>
+            <h3 class="proj-title">SmartAssist</h3>
+            <p class="proj-desc" data-i18n="proj.smartassist.desc">GPT-powered assistant for sales teams. Drafts proposals, summarizes calls, and updates CRM in real time. Cut sales cycle by 38%.</p>
+            <ul class="proj-stack"><li>FastAPI</li><li>GPT-4</li><li>PostgreSQL</li><li>Next.js</li></ul>
+            <div class="proj-meta">
+              <span><b>2025</b> · <span data-i18n="proj.smartassist.role">Lead Engineer</span></span>
+              <span><b>4 mo</b> · <span data-i18n="proj.smartassist.meta">concept → launch</span></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj" data-project="orderbot" data-cursor="View case" style="--g1:#1d6f4a;--g2:#0a2a1c">
+          <div class="proj-visual">
+            <div class="proj-orb"><span></span><span></span><span></span></div>
+            <div class="proj-tag">Bot · Commerce</div>
+          </div>
+          <div class="proj-content">
+            <span class="proj-num">02</span>
+            <h3 class="proj-title">OrderBot</h3>
+            <p class="proj-desc" data-i18n="proj.orderbot.desc">Multi-vendor commerce on Telegram. Stripe integration, delivery routing, AI customer support. Serves 50K+ users daily.</p>
+            <ul class="proj-stack"><li>aiogram</li><li>Stripe</li><li>Redis</li><li>PostgreSQL</li></ul>
+            <div class="proj-meta">
+              <span><b>2025</b> · <span data-i18n="role.founder">Founder</span></span>
+              <span><b>50K+</b> · <span data-i18n="proj.orderbot.meta">daily users</span></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj" data-project="eduflow" data-cursor="View case" style="--g1:#7c5cff;--g2:#1f0a4a">
+          <div class="proj-visual">
+            <div class="proj-rings"><i></i><i></i><i></i><i></i></div>
+            <div class="proj-tag">Web · EdTech</div>
+          </div>
+          <div class="proj-content">
+            <span class="proj-num">03</span>
+            <h3 class="proj-title">EduFlow</h3>
+            <p class="proj-desc" data-i18n="proj.eduflow.desc">Learning platform with adaptive paths, live cohorts, and proctored exams. From sketch to scale, end-to-end ownership.</p>
+            <ul class="proj-stack"><li>Next.js</li><li>Django</li><li>AWS</li><li>WebRTC</li></ul>
+            <div class="proj-meta">
+              <span><b>2024</b> · <span data-i18n="role.founder">Founder</span></span>
+              <span><b>20K+</b> · <span data-i18n="proj.eduflow.meta">learners</span></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj" data-project="finapi" data-cursor="View case" style="--g1:#0f4dff;--g2:#02123d">
+          <div class="proj-visual">
+            <div class="proj-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="proj-tag">API · Fintech</div>
+          </div>
+          <div class="proj-content">
+            <span class="proj-num">04</span>
+            <h3 class="proj-title">FinAPI</h3>
+            <p class="proj-desc" data-i18n="proj.finapi.desc">High-throughput payments backbone with idempotent ledger, webhook orchestration, and 99.98% uptime SLA.</p>
+            <ul class="proj-stack"><li>FastAPI</li><li>Kubernetes</li><li>Redis</li><li>Kafka</li></ul>
+            <div class="proj-meta">
+              <span><b>2024</b> · <span data-i18n="role.lead">Lead Engineer</span></span>
+              <span><b>99.98%</b> · <span data-i18n="proj.finapi.meta">uptime</span></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj" data-project="marketplace" data-cursor="View case" style="--g1:#c9ff00;--g2:#2a3a00">
+          <div class="proj-visual">
+            <div class="proj-mesh"></div>
+            <div class="proj-tag">SaaS · B2B</div>
+          </div>
+          <div class="proj-content">
+            <span class="proj-num">05</span>
+            <h3 class="proj-title">MarketPlace</h3>
+            <p class="proj-desc" data-i18n="proj.marketplace.desc">Vendor marketplace with smart search, escrow payments, and reputation system. $2M+ GMV in first year.</p>
+            <ul class="proj-stack"><li>Next.js</li><li>Django</li><li>Elastic</li><li>Stripe</li></ul>
+            <div class="proj-meta">
+              <span><b>2025</b> · <span data-i18n="role.lead">Lead Engineer</span></span>
+              <span><b>$2M+</b> · <span data-i18n="proj.marketplace.meta">GMV</span></span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="work-foot">
+      <a href="https://github.com/bilol-dev" target="_blank" rel="noopener" class="link-arrow" data-cursor="GitHub">
+        <span data-i18n="work.archive">See full archive</span>
+        <svg width="20" height="20" viewBox="0 0 20 20"><path d="M5 5h10v10M5 15L15 5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========== ATELIER / ABOUT ========== -->
+  <section class="atelier" id="atelier">
+    <div class="atelier-grid">
+      <div class="atelier-meta">
+        <span class="sec-num" data-reveal><i></i><span data-i18n="atelier.num">03 / Atelier</span></span>
+        <h2 class="sec-title" data-split data-i18n="atelier.title"><em>Built</em> by hand<span class="accent">.</span></h2>
+      </div>
+
+      <div class="atelier-body">
+        <p class="atelier-lead" data-reveal>
+          <span data-i18n="atelier.lead">An atelier of one. Same person designs the system, writes the code, ships the deploy, and answers the support email. The handoffs are gone — and so are the excuses.</span>
+        </p>
+        <p class="atelier-text" data-reveal>
+          <span data-i18n="atelier.p1">Four years in. Thirty-plus shipped products: AI assistants used by teams of 200, marketplaces moving millions, fintech APIs powering payments, taxi platforms serving cities, Telegram bots reaching tens of thousands.</span>
+        </p>
+        <p class="atelier-text" data-reveal>
+          <span data-i18n="atelier.p2">I take fewer projects to do them well. Each one gets weekly demos, transparent invoicing, and a real human who replies in under a day.</span>
+        </p>
+
+        <div class="atelier-signature" data-reveal>
+          <svg viewBox="0 0 240 80" width="180" height="60" aria-hidden="true">
+            <path d="M10 55 Q30 10 60 40 T120 35 Q160 30 200 50" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M55 60 L60 35 L65 55 M120 38 q5 -10 10 -2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span>— Bilol</span>
+        </div>
+      </div>
+
+      <aside class="atelier-side">
+        <div class="kv">
+          <span class="kv-k" data-i18n="kv.role">Role</span>
+          <span class="kv-v" data-i18n="kv.role.v">Founder · Engineer</span>
+        </div>
+        <div class="kv">
+          <span class="kv-k" data-i18n="kv.studio">Studio</span>
+          <span class="kv-v">VioraLab IT</span>
+        </div>
+        <div class="kv">
+          <span class="kv-k" data-i18n="kv.stack">Stack</span>
+          <span class="kv-v">Python · TS · Cloud</span>
+        </div>
+        <div class="kv">
+          <span class="kv-k" data-i18n="kv.languages">Languages</span>
+          <span class="kv-v">UZ · RU · EN</span>
+        </div>
+        <div class="kv">
+          <span class="kv-k" data-i18n="kv.based">Based in</span>
+          <span class="kv-v">Tashkent</span>
+        </div>
+        <div class="kv">
+          <span class="kv-k" data-i18n="kv.openfor">Open for</span>
+          <span class="kv-v" data-i18n="kv.openfor.v">Product · Contract</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ========== STACK / 3D ========== -->
+  <section class="stack-3d" id="stack">
+    <div class="stack-canvas-wrap">
+      <canvas id="stackCanvas"></canvas>
+    </div>
+    <div class="stack-content">
+      <span class="sec-num" data-reveal><i></i><span data-i18n="stack.num">04 / Stack</span></span>
+      <h2 class="sec-title" data-split data-i18n="stack.title">Tools <em>I trust</em><span class="accent">.</span></h2>
+
+      <div class="stack-cols">
+        <div class="stack-col">
+          <h5>Backend</h5>
+          <ul><li>Python</li><li>FastAPI</li><li>Django</li><li>Node.js</li><li>Go</li></ul>
+        </div>
+        <div class="stack-col">
+          <h5>Frontend</h5>
+          <ul><li>TypeScript</li><li>React</li><li>Next.js</li><li>Three.js</li><li>Tailwind</li></ul>
+        </div>
+        <div class="stack-col">
+          <h5>Data</h5>
+          <ul><li>PostgreSQL</li><li>Redis</li><li>MongoDB</li><li>Prisma</li><li>Elastic</li></ul>
+        </div>
+        <div class="stack-col">
+          <h5>Cloud</h5>
+          <ul><li>Docker</li><li>Kubernetes</li><li>AWS</li><li>GCP</li><li>Linux</li></ul>
+        </div>
+        <div class="stack-col">
+          <h5>AI</h5>
+          <ul><li>OpenAI</li><li>LangChain</li><li>RAG</li><li>Vectors</li><li>Whisper</li></ul>
+        </div>
+        <div class="stack-col">
+          <h5>Design</h5>
+          <ul><li>Figma</li><li>Systems</li><li>Identity</li><li>Motion</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROCESS ========== -->
+  <section class="process" id="process">
+    <header class="sec-head">
+      <span class="sec-num" data-reveal><i></i><span data-i18n="process.num">05 / Process</span></span>
+      <h2 class="sec-title" data-split data-i18n="process.title">How we <em>work</em><span class="accent">.</span></h2>
+    </header>
+
+    <ol class="proc-list">
+      <li>
+        <span class="proc-idx">01</span>
+        <div class="proc-body">
+          <h4 data-i18n="proc.1.h">Discovery <em>call</em></h4>
+          <p data-i18n="proc.1.p">30 minutes to align. Goals, constraints, dream outcome — written down before anything is sketched.</p>
+        </div>
+        <span class="proc-time" data-i18n="proc.1.t">~ 30 min</span>
+      </li>
+      <li>
+        <span class="proc-idx">02</span>
+        <div class="proc-body">
+          <h4 data-i18n="proc.2.h">Scope <em>& plan</em></h4>
+          <p data-i18n="proc.2.p">Detailed proposal: features, milestones, pricing. In your hands within 48 hours, no fine print.</p>
+        </div>
+        <span class="proc-time" data-i18n="proc.2.t">~ 48 h</span>
+      </li>
+      <li>
+        <span class="proc-idx">03</span>
+        <div class="proc-body">
+          <h4 data-i18n="proc.3.h">Design <em>phase</em></h4>
+          <p data-i18n="proc.3.p">UX flows + UI in Figma before code starts. You see the product before paying for the build.</p>
+        </div>
+        <span class="proc-time" data-i18n="proc.3.t">1—2 weeks</span>
+      </li>
+      <li>
+        <span class="proc-idx">04</span>
+        <div class="proc-body">
+          <h4 data-i18n="proc.4.h">Build <em>sprints</em></h4>
+          <p data-i18n="proc.4.p">Weekly demos, live access, transparent progress. No "trust me, it's coming."</p>
+        </div>
+        <span class="proc-time" data-i18n="proc.4.t">2—8 weeks</span>
+      </li>
+      <li>
+        <span class="proc-idx">05</span>
+        <div class="proc-body">
+          <h4 data-i18n="proc.5.h">Launch <em>& handover</em></h4>
+          <p data-i18n="proc.5.p">QA, deploy, docs, training. Repo is yours, infra is yours, knowledge is yours.</p>
+        </div>
+        <span class="proc-time" data-i18n="proc.5.t">~ 1 week</span>
+      </li>
+      <li>
+        <span class="proc-idx">06</span>
+        <div class="proc-body">
+          <h4 data-i18n="proc.6.h">Ongoing <em>care</em></h4>
+          <p data-i18n="proc.6.p">Maintenance, new features, scaling — on a monthly retainer or per-sprint basis.</p>
+        </div>
+        <span class="proc-time" data-i18n="proc.6.t">Optional</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ========== PRICING CALCULATOR ========== -->
+  <section class="pricing" id="pricing">
+    <header class="sec-head">
+      <span class="sec-num" data-reveal><i></i><span data-i18n="pricing.num">06 / Estimate</span></span>
+      <h2 class="sec-title" data-split data-i18n="pricing.title">Ballpark <em>your project</em><span class="accent">.</span></h2>
+      <p class="sec-lead" data-reveal data-i18n="pricing.lead">A quick estimate based on scope. Final quote comes after a discovery call.</p>
+    </header>
+
+    <div class="calc">
+      <div class="calc-grid">
+        <!-- LEFT: inputs -->
+        <div class="calc-form">
+          <!-- Project type -->
+          <div class="calc-block">
+            <span class="calc-label" data-i18n="pricing.type">Project type</span>
+            <div class="calc-options" role="radiogroup" aria-label="Project type" data-i18n-attr="aria-label:pricing.type">
+              <button type="button" class="calc-opt" data-group="type" data-value="ai" data-base="6500" data-cursor="Pick">
+                <span class="opt-icon" aria-hidden="true">✦</span>
+                <span class="opt-name" data-i18n="pricing.type.ai">AI Product</span>
+                <span class="opt-from"><span data-i18n="pricing.from">from</span> $6.5K</span>
+              </button>
+              <button type="button" class="calc-opt is-active" data-group="type" data-value="web" data-base="3500" data-cursor="Pick">
+                <span class="opt-icon" aria-hidden="true">◆</span>
+                <span class="opt-name" data-i18n="pricing.type.web">Web Platform</span>
+                <span class="opt-from"><span data-i18n="pricing.from">from</span> $3.5K</span>
+              </button>
+              <button type="button" class="calc-opt" data-group="type" data-value="bot" data-base="1500" data-cursor="Pick">
+                <span class="opt-icon" aria-hidden="true">◇</span>
+                <span class="opt-name" data-i18n="pricing.type.bot">Telegram Bot</span>
+                <span class="opt-from"><span data-i18n="pricing.from">from</span> $1.5K</span>
+              </button>
+              <button type="button" class="calc-opt" data-group="type" data-value="auto" data-base="2500" data-cursor="Pick">
+                <span class="opt-icon" aria-hidden="true">∞</span>
+                <span class="opt-name" data-i18n="pricing.type.auto">Automation</span>
+                <span class="opt-from"><span data-i18n="pricing.from">from</span> $2.5K</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Scope (slider 1..5) -->
+          <div class="calc-block">
+            <div class="calc-label-row">
+              <span class="calc-label" data-i18n="pricing.scope">Scope</span>
+              <span class="calc-scope-label" id="scopeLbl" data-i18n="scope.standard">Standard</span>
+            </div>
+            <input type="range" min="1" max="5" value="3" step="1" class="calc-slider" id="scopeSlider" aria-label="Scope size" data-i18n-attr="aria-label:pricing.scope" />
+            <div class="calc-slider-ticks" aria-hidden="true">
+              <span data-i18n="scope.mvp">MVP</span><span data-i18n="scope.light">Light</span><span data-i18n="scope.standard">Standard</span><span data-i18n="scope.complex">Complex</span><span data-i18n="scope.enterprise">Enterprise</span>
+            </div>
+          </div>
+
+          <!-- Timeline -->
+          <div class="calc-block">
+            <span class="calc-label" data-i18n="pricing.timeline">Timeline</span>
+            <div class="calc-options calc-options-narrow" role="radiogroup" aria-label="Timeline" data-i18n-attr="aria-label:pricing.timeline">
+              <button type="button" class="calc-opt-mini" data-group="time" data-value="rush" data-mult="1.4" data-cursor="Pick">
+                <span class="opt-name" data-i18n="time.rush">Rush</span>
+                <span class="opt-sub" data-i18n="time.rush.sub">2–3 weeks</span>
+              </button>
+              <button type="button" class="calc-opt-mini is-active" data-group="time" data-value="standard" data-mult="1" data-cursor="Pick">
+                <span class="opt-name" data-i18n="time.standard">Standard</span>
+                <span class="opt-sub" data-i18n="time.standard.sub">4–8 weeks</span>
+              </button>
+              <button type="button" class="calc-opt-mini" data-group="time" data-value="relaxed" data-mult="0.85" data-cursor="Pick">
+                <span class="opt-name" data-i18n="time.relaxed">Relaxed</span>
+                <span class="opt-sub" data-i18n="time.relaxed.sub">8+ weeks</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Add-ons -->
+          <div class="calc-block">
+            <span class="calc-label" data-i18n="pricing.addons">Add-ons</span>
+            <div class="calc-addons" role="group" aria-label="Add-ons" data-i18n-attr="aria-label:pricing.addons">
+              <label class="calc-addon">
+                <input type="checkbox" data-addon="design" data-add="800" />
+                <span class="addon-text" data-i18n="addon.design">UI/UX design from scratch</span>
+                <span class="addon-price">+ $800</span>
+              </label>
+              <label class="calc-addon">
+                <input type="checkbox" data-addon="brand" data-add="600" />
+                <span class="addon-text" data-i18n="addon.brand">Brand identity & logo</span>
+                <span class="addon-price">+ $600</span>
+              </label>
+              <label class="calc-addon">
+                <input type="checkbox" data-addon="ai" data-add="1500" />
+                <span class="addon-text" data-i18n="addon.ai">AI / GPT integration</span>
+                <span class="addon-price">+ $1.5K</span>
+              </label>
+              <label class="calc-addon">
+                <input type="checkbox" data-addon="ops" data-add="1200" />
+                <span class="addon-text" data-i18n="addon.ops">DevOps / CI / cloud setup</span>
+                <span class="addon-price">+ $1.2K</span>
+              </label>
+              <label class="calc-addon">
+                <input type="checkbox" data-addon="care" data-add="500" />
+                <span class="addon-text" data-i18n="addon.care">3-month maintenance retainer</span>
+                <span class="addon-price">+ $500/mo</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: estimate panel (sticky) -->
+        <aside class="calc-result">
+          <span class="result-label" data-i18n="pricing.estimate">Estimated investment</span>
+          <div class="result-value">
+            <span class="result-currency">$</span>
+            <span class="result-num" id="calcLow">3.5K</span>
+            <span class="result-sep">—</span>
+            <span class="result-num result-high" id="calcHigh">5K</span>
+          </div>
+          <p class="result-note" id="calcNote">Standard web platform · 4–8 weeks · 1 round of revisions</p>
+
+          <div class="result-breakdown" id="calcBreakdown">
+            <!-- populated by JS -->
+          </div>
+
+          <div class="result-actions">
+            <button type="button" class="btn btn-solid magnet" id="calcContinue" data-cursor="Continue">
+              <span data-i18n="pricing.continue">Continue with this scope</span>
+              <svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11L11 3M5 3h6v6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+            </button>
+            <span class="result-disclaimer">
+              <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.2" fill="none"/><line x1="6" y1="3.5" x2="6" y2="6.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="6" cy="8.4" r="0.6" fill="currentColor"/></svg>
+              <span data-i18n="pricing.disclaimer">Indicative range. Final quote within 48h after discovery.</span>
+            </span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section class="testi" id="testimonials">
+    <header class="sec-head">
+      <span class="sec-num" data-reveal><i></i><span data-i18n="testi.num">07 / Words</span></span>
+      <h2 class="sec-title" data-split data-i18n="testi.title">What clients <em>say</em><span class="accent">.</span></h2>
+      <p class="sec-lead" data-reveal data-i18n="testi.lead">Honest words from founders and teams I've shipped for.</p>
+    </header>
+
+    <div class="testi-stage">
+      <div class="testi-track" id="testiTrack" role="region" aria-roledescription="carousel" aria-label="Client testimonials">
+
+        <article class="testi-card" data-tilt>
+          <div class="testi-quote-mark" aria-hidden="true">"</div>
+          <blockquote class="testi-quote">
+            Bilol shipped what our last agency said would take 6 months — in 9 weeks. The codebase is clean, the docs are real, and he answers Slack within an hour. We've extended the contract three times.
+          </blockquote>
+          <footer class="testi-author">
+            <span class="testi-avatar" style="--c1:#ff4d2e;--c2:#ffaa00">EM</span>
+            <div class="testi-meta">
+              <span class="testi-name">Elena Marchetti</span>
+              <span class="testi-role">CTO · Northwind Sales</span>
+            </div>
+            <span class="testi-project">SmartAssist</span>
+          </footer>
+        </article>
+
+        <article class="testi-card" data-tilt>
+          <div class="testi-quote-mark" aria-hidden="true">"</div>
+          <blockquote class="testi-quote">
+            Best engineer I've worked with in 12 years of building startups. Designs the system before he writes a line, and the result feels obvious in hindsight. Rare combination of taste and execution.
+          </blockquote>
+          <footer class="testi-author">
+            <span class="testi-avatar" style="--c1:#7c5cff;--c2:#0f4dff">DK</span>
+            <div class="testi-meta">
+              <span class="testi-name">David Kuznetsov</span>
+              <span class="testi-role">Founder · OrderBot</span>
+            </div>
+            <span class="testi-project">OrderBot</span>
+          </footer>
+        </article>
+
+        <article class="testi-card" data-tilt>
+          <div class="testi-quote-mark" aria-hidden="true">"</div>
+          <blockquote class="testi-quote">
+            We shipped EduFlow's MVP to 500 students in five weeks. The auth, the proctoring, the live sessions — everything just worked. Two years later it serves 20K and Bilol's original architecture is still holding.
+          </blockquote>
+          <footer class="testi-author">
+            <span class="testi-avatar" style="--c1:#1d6f4a;--c2:#c9ff00">AR</span>
+            <div class="testi-meta">
+              <span class="testi-name">Aziza Rashidova</span>
+              <span class="testi-role">CEO · EduFlow</span>
+            </div>
+            <span class="testi-project">EduFlow</span>
+          </footer>
+        </article>
+
+        <article class="testi-card" data-tilt>
+          <div class="testi-quote-mark" aria-hidden="true">"</div>
+          <blockquote class="testi-quote">
+            Our payments backbone is now the boring part of the stack — exactly what you want. Zero lost transactions in eight months, p99 under 80ms, and the audit trail makes our compliance team smile.
+          </blockquote>
+          <footer class="testi-author">
+            <span class="testi-avatar" style="--c1:#0f4dff;--c2:#7c5cff">JT</span>
+            <div class="testi-meta">
+              <span class="testi-name">Jonas Tucker</span>
+              <span class="testi-role">VP Engineering · FinAPI</span>
+            </div>
+            <span class="testi-project">FinAPI</span>
+          </footer>
+        </article>
+
+        <article class="testi-card" data-tilt>
+          <div class="testi-quote-mark" aria-hidden="true">"</div>
+          <blockquote class="testi-quote">
+            Brought him in to rescue a stalled marketplace build. Three weeks later we had a working escrow flow, a vendor wizard, and a Slack thread of teammates asking "who is this guy". He stayed on for the launch.
+          </blockquote>
+          <footer class="testi-author">
+            <span class="testi-avatar" style="--c1:#c9ff00;--c2:#ffaa00">SP</span>
+            <div class="testi-meta">
+              <span class="testi-name">Sarah Petrov</span>
+              <span class="testi-role">Product Lead · MarketPlace</span>
+            </div>
+            <span class="testi-project">MarketPlace</span>
+          </footer>
+        </article>
+
+      </div>
+
+      <div class="testi-controls">
+        <div class="testi-dots" id="testiDots" role="tablist" aria-label="Testimonial pagination"></div>
+        <div class="testi-nav">
+          <button class="testi-btn" id="testiPrev" aria-label="Previous testimonial">
+            <svg width="16" height="16" viewBox="0 0 16 16"><path d="M10 3L4 8l6 5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="testi-btn" id="testiNext" aria-label="Next testimonial">
+            <svg width="16" height="16" viewBox="0 0 16 16"><path d="M6 3l6 5-6 5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trusted-by row -->
+    <div class="trusted">
+      <span class="trusted-label" data-i18n="trusted.label">Trusted by teams at</span>
+      <div class="trusted-track">
+        <span>Northwind</span><i></i>
+        <span class="ital">OrderBot</span><i></i>
+        <span>EduFlow</span><i></i>
+        <span class="ital">FinAPI</span><i></i>
+        <span>MarketPlace</span><i></i>
+        <span class="ital">CityRide</span><i></i>
+        <span>Vendora</span><i></i>
+        <span class="ital">PixelLab</span><i></i>
+        <!-- duplicate for seamless scroll -->
+        <span>Northwind</span><i></i>
+        <span class="ital">OrderBot</span><i></i>
+        <span>EduFlow</span><i></i>
+        <span class="ital">FinAPI</span><i></i>
+        <span>MarketPlace</span><i></i>
+        <span class="ital">CityRide</span><i></i>
+        <span>Vendora</span><i></i>
+        <span class="ital">PixelLab</span><i></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== QUOTE ========== -->
+  <section class="quote-sec">
+    <blockquote class="quote-body">
+      <span class="quote-mark">"</span>
+      <p data-split data-i18n="quote.body">A working MVP <em>this month</em> is worth more than a polished platform <em>next year</em>.</p>
+      <footer><span data-i18n="quote.foot">Principle 01 / 04</span></footer>
+    </blockquote>
+  </section>
+
+  <!-- ========== FAQ ========== -->
+  <section class="faq" id="faq">
+    <header class="sec-head">
+      <span class="sec-num" data-reveal><i></i><span data-i18n="faq.num">08 / FAQ</span></span>
+      <h2 class="sec-title" data-split data-i18n="faq.title">Common <em>questions</em><span class="accent">.</span></h2>
+    </header>
+
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary><span data-i18n="faq.1.q">How long does a typical project take?</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+        <div class="faq-body"><p data-i18n="faq.1.a">MVPs ship in 2–4 weeks. Full platforms in 6–12 weeks. Bots in 1–2 weeks. Estimates are realistic, not optimistic — better to under-promise and ship early than the other way around.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span data-i18n="faq.2.q">Do you work with non-tech founders?</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+        <div class="faq-body"><p data-i18n="faq.2.a">Most of my clients are. I translate ideas into specs and walk through every decision in plain language. No jargon, no condescension.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span data-i18n="faq.3.q">What does pricing look like?</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+        <div class="faq-body"><p data-i18n="faq.3.a">Fixed-price for defined scope, monthly retainer for ongoing work. Bots from $500, web platforms from $2K, complex AI products from $5K.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span data-i18n="faq.4.q">Will I own the code?</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+        <div class="faq-body"><p data-i18n="faq.4.a">100%. Repo, deployment, Figma, docs — all yours. No vendor lock-in, ever. You can hire any engineer to continue the work.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span data-i18n="faq.5.q">Can you join an existing team?</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+        <div class="faq-body"><p data-i18n="faq.5.a">Yes. I integrate well with existing engineers, designers, and PMs — and I don't need a 3-week ramp-up. Same-day pull requests, week-one progress.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span data-i18n="faq.6.q">What if I don't like the result?</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+        <div class="faq-body"><p data-i18n="faq.6.a">We iterate at every milestone — no big reveal surprises. If we're heading in the wrong direction, we catch it in week one. Your feedback shapes every sprint.</p></div>
+      </details>
+    </div>
+    <!-- Try the Konami code, or tap the logo five times -->
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section class="contact" id="contact">
+    <div class="contact-bg" aria-hidden="true"></div>
+
+    <span class="sec-num" data-reveal><i></i><span data-i18n="contact.num">09 / Let's talk</span></span>
+
+    <h2 class="contact-title" data-split data-i18n="contact.title">
+      <span>Have a</span> <em>project</em><span class="accent">?</span><br>
+      <span>Let's</span> <em>build it</em><span class="accent">.</span>
+    </h2>
+
+    <div class="contact-grid">
+      <!-- LEFT: form -->
+      <form class="contact-form" id="contactForm" novalidate aria-label="Project inquiry form">
+        <div class="form-row">
+          <label class="field">
+            <span class="field-label" data-i18n="contact.name">Your name</span>
+            <input type="text" name="name" id="fName" required autocomplete="name" placeholder="Jane Doe" data-i18n-attr="placeholder:contact.name.ph" />
+            <span class="field-error" data-error-for="fName"></span>
+          </label>
+
+          <label class="field">
+            <span class="field-label" data-i18n="contact.email">Email</span>
+            <input type="email" name="email" id="fEmail" required autocomplete="email" placeholder="jane@company.com" data-i18n-attr="placeholder:contact.email.ph" />
+            <span class="field-error" data-error-for="fEmail"></span>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label class="field">
+            <span class="field-label" data-i18n="contact.type">Project type</span>
+            <select name="type" id="fType" required>
+              <option value="" data-i18n="contact.type.placeholder">Select type</option>
+              <option value="AI Product" data-i18n="pricing.type.ai">AI Product</option>
+              <option value="Web Platform" data-i18n="pricing.type.web">Web Platform</option>
+              <option value="Telegram Bot" data-i18n="pricing.type.bot">Telegram Bot</option>
+              <option value="Automation" data-i18n="pricing.type.auto">Automation</option>
+              <option value="Other" data-i18n="contact.type.other">Something else</option>
+            </select>
+            <span class="field-error" data-error-for="fType"></span>
+          </label>
+
+          <label class="field">
+            <span class="field-label" data-i18n="contact.budget">Budget</span>
+            <select name="budget" id="fBudget" required>
+              <option value="" data-i18n="contact.budget.placeholder">Select range</option>
+              <option value="$2K — $5K">$2K — $5K</option>
+              <option value="$5K — $10K">$5K — $10K</option>
+              <option value="$10K — $25K">$10K — $25K</option>
+              <option value="$25K+">$25K+</option>
+              <option value="Not sure yet" data-i18n="contact.budget.unsure">Not sure yet</option>
+            </select>
+            <span class="field-error" data-error-for="fBudget"></span>
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field-label" data-i18n="contact.message">Tell me about it</span>
+          <textarea name="message" id="fMessage" rows="5" required placeholder="Goals, timeline, anything else I should know..." minlength="10" data-i18n-attr="placeholder:contact.message.ph"></textarea>
+          <span class="field-meta">
+            <span class="field-error" data-error-for="fMessage"></span>
+            <span class="field-counter"><span id="fMsgCount">0</span> / 1000</span>
+          </span>
+        </label>
+
+        <!-- Honeypot — bots fill it, humans don't see it -->
+        <div class="honeypot" aria-hidden="true">
+          <label>Don't fill this out: <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <div class="form-foot">
+          <button type="submit" class="btn btn-solid magnet" data-cursor="Send">
+            <span id="fSubmitText" data-i18n="contact.submit">Send inquiry</span>
+            <svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11L11 3M5 3h6v6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          </button>
+          <span class="form-note">
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l5 3v3a5 5 0 01-5 5 5 5 0 01-5-5V4l5-3z M4 6l1.5 1.5L8.5 4.5" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-i18n="contact.note">Reply within 24h. No spam, no autoresponders.</span>
+          </span>
+        </div>
+
+        <!-- Status banner -->
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      </form>
+
+      <!-- RIGHT: alternative contact -->
+      <aside class="contact-aside">
+        <div class="contact-aside-block">
+          <span class="aside-label" data-i18n="contact.aside.call">Prefer a call?</span>
+          <a href="https://t.me/bilol_dev" target="_blank" rel="noopener" class="btn btn-ghost magnet" data-cursor="Telegram">
+            <span data-i18n="contact.aside.telegram">Book on Telegram</span>
+            <svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11L11 3M5 3h6v6" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          </a>
+        </div>
+
+        <div class="contact-aside-block">
+          <span class="aside-label" data-i18n="contact.aside.email">Direct email</span>
+          <a href="mailto:azamatkhakimov366@gmail.com" class="aside-link" data-cursor="Email">
+            azamatkhakimov366@gmail.com
+          </a>
+        </div>
+
+        <ul class="contact-trust">
+          <li><i></i> <span data-i18n="contact.trust.replies">Replies under 24h</span></li>
+          <li>EN · RU · UZ</li>
+          <li><span data-i18n="contact.trust.open">Q2 / 2026 — open</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<!-- ========== CASE STUDY MODAL ========== -->
+<div class="case-modal" id="caseModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="caseTitle">
+  <div class="case-overlay" data-close></div>
+
+  <div class="case-shell" role="document">
+    <header class="case-bar">
+      <span class="case-counter">
+        <span id="caseIndex">01</span><i>/</i><span id="caseTotal">05</span>
+      </span>
+
+      <div class="case-bar-actions">
+        <button class="case-nav-btn" id="casePrev" aria-label="Previous case">
+          <svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 3L5 9l6 6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </button>
+        <button class="case-nav-btn" id="caseNext" aria-label="Next case">
+          <svg width="18" height="18" viewBox="0 0 18 18"><path d="M7 3l6 6-6 6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </button>
+        <button class="case-close" id="caseClose" aria-label="Close" data-close>
+          <svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="case-progress" id="caseProgress" aria-hidden="true"><i></i></div>
+
+    <div class="case-scroll" id="caseScroll" tabindex="-1">
+      <article class="case-content" id="caseContent">
+        <!-- populated by JS -->
+      </article>
+    </div>
+  </div>
+</div>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="ft-top">
+    <div class="ft-mark">
+      <span>B</span><i></i><em>ilol</em>
+    </div>
+    <p class="ft-tagline" data-i18n="ft.tagline">Atelier of one. Premium digital products for ambitious teams worldwide.</p>
+  </div>
+
+  <!-- Newsletter -->
+  <section class="ft-newsletter" aria-labelledby="nlHeading">
+    <div class="nl-text">
+      <h3 class="nl-heading" id="nlHeading" data-i18n="nl.heading">Get a <em class="nl-accent">quarterly</em> note.</h3>
+      <p class="nl-copy" data-i18n="nl.copy">Once a season I send a short letter — what I'm building, what I'm learning, who I'm hiring for. No spam, no fluff.</p>
+    </div>
+
+    <div class="nl-form-wrap">
+      <form class="nl-form" id="newsletterForm" novalidate>
+        <label class="nl-visually-hidden" for="nlEmail" data-i18n="nl.emailLabel">Email address</label>
+        <input class="nl-input" id="nlEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@studio.com" required data-i18n-attr="placeholder:nl.placeholder" />
+        <button class="nl-submit magnet" type="submit" data-cursor="Subscribe" aria-label="Subscribe" data-i18n-attr="aria-label:nl.subscribe">
+          <span class="nl-submit-label" data-i18n="nl.subscribe">Subscribe</span>
+          <svg class="nl-submit-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <!-- Honeypot: bots fill this; humans don't see it -->
+        <div class="honeypot" aria-hidden="true">
+          <label>Company<input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
+        </div>
+      </form>
+      <div class="nl-status" id="newsletterStatus" role="status" aria-live="polite"></div>
+      <p class="nl-reassure">
+        <span data-i18n="nl.reassure.unsubscribe">🔒 Unsubscribe anytime</span>
+        <span aria-hidden="true">·</span>
+        <span data-i18n="nl.reassure.tracking">No tracking pixels</span>
+        <span aria-hidden="true">·</span>
+        <span data-i18n="nl.reassure.frequency">Sent four times a year</span>
+      </p>
+    </div>
+  </section>
+
+  <div class="ft-grid">
+    <div class="ft-col">
+      <h6 data-i18n="ft.studio">Studio</h6>
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#atelier" data-i18n="nav.atelier">Atelier</a>
+      <a href="#process" data-i18n="nav.process">Process</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </div>
+    <div class="ft-col">
+      <h6 data-i18n="ft.connect">Connect</h6>
+      <a href="mailto:azamatkhakimov366@gmail.com" data-i18n="mm.email">Email</a>
+      <a href="https://t.me/bilol_dev" target="_blank" rel="noopener" data-i18n="mm.telegram">Telegram</a>
+      <a href="https://github.com/bilol-dev" target="_blank" rel="noopener" data-i18n="mm.github">GitHub</a>
+    </div>
+    <div class="ft-col">
+      <h6 data-i18n="ft.office">Office</h6>
+      <span data-i18n="ft.office.city">Tashkent, UZ</span>
+      <span data-i18n="ft.office.hours">09:00 — 22:00 UZT</span>
+      <span data-i18n="ft.office.open">Q2 / 2026 — open</span>
+    </div>
+  </div>
+
+  <div class="ft-bottom">
+    <span>© <span id="ftYear">2026</span> Bilol Khakimov · VioraLab</span>
+    <span class="ital" data-i18n="ft.designed">Designed and built in Tashkent</span>
+    <span class="ft-status"><i></i> <span data-i18n="ft.available">Available</span></span>
+  </div>
+</footer>
+
+<!-- ========== EASTER EGG OVERLAY ========== -->
+<div class="egg-overlay" id="eggOverlay" aria-hidden="true" hidden>
+  <canvas class="egg-canvas" id="eggCanvas" aria-hidden="true"></canvas>
+  <div class="egg-message" role="status" aria-live="polite">
+    <span class="egg-text" id="eggText" data-i18n="egg.text">You found <em>it</em>.</span>
+    <span class="egg-sub" id="eggSub" data-i18n="egg.sub">Konami code unlocked</span>
+  </div>
+</div>
+
+<!-- ========== EXTERNAL LIBS ========== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>
